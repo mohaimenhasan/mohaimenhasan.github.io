@@ -5,11 +5,9 @@ import {
   FaGamepad,
   FaMagic,
   FaMusic,
-  FaUtensils,
   FaChartLine,
   FaUserAstronaut,
   FaCloudSun,
-  FaRegSmile,
   FaSeedling,
   FaFileAlt,
 } from 'react-icons/fa';
@@ -49,20 +47,6 @@ const projects = [
     description: 'A straight-faced professional portfolio for a Space Ranger with a lot of experience.',
     tags: ['Character website', 'Design'],
     icon: FaUserAstronaut,
-  },
-  {
-    repository: 'moandcourtsfoodpicker',
-    title: 'Mo & Court Food Picker',
-    description: 'Picks dinner so we stop asking each other "what do you want to eat?"',
-    tags: ['Food', 'Everyday tools'],
-    icon: FaUtensils,
-  },
-  {
-    repository: 'Sorry-Counter',
-    title: 'Sorry Counter',
-    description: 'A virtual sorry jar. Every apology gets counted.',
-    tags: ['Counter', 'Everyday tools'],
-    icon: FaRegSmile,
   },
   {
     repository: 'mohaimen-health-stats',
