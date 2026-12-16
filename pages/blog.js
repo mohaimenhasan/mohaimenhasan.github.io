@@ -12,60 +12,68 @@ export default function Blog() {
 
   // Fetch posts on component mount (client-side only)
   useEffect(() => {
+    const controller = new AbortController();
+    // Fall back to the Substack link if the CORS proxy hangs.
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
     async function fetchPosts() {
-      if (typeof window === 'undefined') return;
-      
       try {
         setLoading(true);
         // Use a CORS proxy to fetch the RSS feed on the client side
         const response = await fetch('https://api.allorigins.win/get?url=' + 
-          encodeURIComponent('https://mohaimenkhan.substack.com/feed'));
+          encodeURIComponent('https://mohaimenkhan.substack.com/feed'), { signal: controller.signal });
         
         if (!response.ok) throw new Error('Network response was not ok');
         const data = await response.json();
         
-        if (data.contents) {
-          // Parse the XML content
-          const parser = new DOMParser();
-          const xml = parser.parseFromString(data.contents, 'text/xml');
-          const items = xml.querySelectorAll('item');
+        if (!data.contents) throw new Error('Empty feed response');
+
+        // Parse the XML content
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(data.contents, 'text/xml');
+        const items = xml.querySelectorAll('item');
+        
+        const fetchedPosts = Array.from(items).slice(0, 5).map(item => {
+          const title = item.querySelector('title')?.textContent || '';
+          const link = item.querySelector('link')?.textContent || '';
+          const pubDate = item.querySelector('pubDate')?.textContent || '';
           
-          const fetchedPosts = Array.from(items).slice(0, 5).map(item => {
-            const title = item.querySelector('title')?.textContent || '';
-            const link = item.querySelector('link')?.textContent || '';
-            const pubDate = item.querySelector('pubDate')?.textContent || '';
-            
-            // Get content and create snippet
-            let content = item.querySelector('description')?.textContent || '';
-            // Remove HTML tags for a cleaner snippet
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = content;
-            content = tempDiv.textContent || tempDiv.innerText || '';
-            const contentSnippet = content.substring(0, 200) + '...';
-            
-            return { title, link, pubDate, contentSnippet };
-          });
+          // Get content and create snippet
+          let content = item.querySelector('description')?.textContent || '';
+          // Remove HTML tags for a cleaner snippet
+          const tempDiv = document.createElement('div');
+          tempDiv.innerHTML = content;
+          content = tempDiv.textContent || tempDiv.innerText || '';
+          const contentSnippet = content.substring(0, 200) + '...';
           
-          if (fetchedPosts.length > 0) {
-            setPosts(fetchedPosts);
-            setError(false);
-          } else {
-            setError(true);
-          }
+          return { title, link, pubDate, contentSnippet };
+        });
+        
+        if (fetchedPosts.length > 0) {
+          setPosts(fetchedPosts);
+          setError(false);
+        } else {
+          setError(true);
         }
       } catch (error) {
         console.error('Client-side fetch failed:', error);
         setError(true);
       } finally {
+        clearTimeout(timeoutId);
         setLoading(false);
       }
     }
     
     fetchPosts();
+
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, []);
 
   return (
-    <Layout title="Blog | Mohaimen Khan" description="Read Mohaimen Khan's latest blog posts on software engineering, AI, and technology.">
+    <Layout title="Blog | Mohaimen Khan" description="Notes on LLM evaluation, coding agents, and developer infrastructure.">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <motion.div 
           className="text-center mb-16"
@@ -79,7 +87,7 @@ export default function Blog() {
             <span className="text-code-green">{"/>"}</span>
           </h1>
           <p className="text-xl text-gray-300">
-            Thoughts on software engineering, AI, and technology.
+            Notes on LLM evaluation, coding agents, and developer infrastructure.
           </p>
         </motion.div>
         
@@ -140,12 +148,17 @@ export default function Blog() {
             </div>
           ) : (
             <div className="text-center py-12 bg-gray-800 rounded-lg border border-gray-700">
-              <h3 className="text-xl font-bold text-white mb-2">No posts available</h3>
-              <p className="text-gray-300">
-                {error ? 
-                  "Unable to fetch blog posts at the moment. Please check back later." : 
-                  "No blog posts found."}
-              </p>
+              <h3 className="text-xl font-bold text-white mb-2">
+                {error ? "Couldn't load the feed" : 'No posts yet'}
+              </h3>
+              <a
+                href="https://mohaimenkhan.substack.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-code-blue hover:underline font-mono"
+              >
+                Read posts directly on Substack -&gt;
+              </a>
             </div>
           )}
           
@@ -176,8 +189,7 @@ export default function Blog() {
             <span className="text-code-yellow mr-2">&gt;</span> Subscribe to my newsletter
           </h2>
           <p className="text-gray-300 mb-6">
-            Get my latest posts delivered straight to your inbox. I write about software engineering,
-            AI advancements, and career development in tech.
+            Subscribe on Substack for occasional deep dives on agent benchmarks, eval harnesses, and systems engineering.
           </p>
           <a 
             href="https://mohaimenkhan.substack.com/subscribe" 

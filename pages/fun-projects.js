@@ -18,84 +18,84 @@ const projects = [
   {
     repository: 'naruto-gesture',
     title: 'Naruto Gesture',
-    description: 'An experiment in bringing anime powers to the browser: use hand and face gestures to trigger a Rasengan or Sharingan.',
+    description: 'Hand and face gestures trigger a Rasengan or Sharingan in the browser.',
     tags: ['Creative coding', 'Gesture controls'],
     icon: FaMagic,
   },
   {
     repository: 'indy',
     title: 'DigiSpin',
-    description: 'A digital-creature RPG playground in the browser.',
+    description: 'A digital-creature RPG you play in the browser.',
     tags: ['Game', 'RPG'],
     icon: FaGamepad,
   },
   {
     repository: 'Mood-Analyzer',
     title: 'Spotify Mood Analyzer',
-    description: 'Explore the mood of your Spotify music through sentiment analysis.',
+    description: 'Runs sentiment analysis on your Spotify listening to guess what mood you are in.',
     tags: ['Music', 'Sentiment analysis'],
     icon: FaMusic,
   },
   {
     repository: 'weather-app-vibes',
     title: 'Cena Weather',
-    description: 'A playful, John Cena-themed weather app for checking conditions by city.',
+    description: 'Weather by city, presented by John Cena. You can\'t see the clouds either.',
     tags: ['Weather', 'Just for fun'],
     icon: FaCloudSun,
   },
   {
     repository: 'buzzlightyear-site',
     title: 'Buzz Lightyear Portfolio',
-    description: 'A tongue-in-cheek professional portfolio for a very experienced Space Ranger.',
+    description: 'A straight-faced professional portfolio for a Space Ranger with a lot of experience.',
     tags: ['Character website', 'Design'],
     icon: FaUserAstronaut,
   },
   {
     repository: 'moandcourtsfoodpicker',
     title: 'Mo & Court Food Picker',
-    description: 'A small food-picker app for the eternal question: what should we eat?',
+    description: 'Picks dinner so we stop asking each other "what do you want to eat?"',
     tags: ['Food', 'Everyday tools'],
     icon: FaUtensils,
   },
   {
     repository: 'Sorry-Counter',
     title: 'Sorry Counter',
-    description: 'A virtual sorry jar that keeps track of how often people apologize.',
+    description: 'A virtual sorry jar. Every apology gets counted.',
     tags: ['Counter', 'Everyday tools'],
     icon: FaRegSmile,
   },
   {
     repository: 'mohaimen-health-stats',
     title: 'My Fitness',
-    description: 'A data-visualization experiment exploring training patterns, activity, and consistency.',
+    description: 'Charts of my training data: activity, patterns, and how consistent I actually am.',
     tags: ['Data visualization', 'Fitness'],
     icon: FaChartLine,
   },
   {
     repository: 'weather-app',
     title: 'Weather Dashboard',
-    description: 'A weather dashboard with current conditions, a five-day forecast, and temperature trends.',
+    description: 'Current conditions, a five-day forecast, and temperature trends.',
     tags: ['Weather', 'Dashboard'],
     icon: FaCloudSun,
   },
   {
     repository: 'aliveposter',
     title: 'ALIVE Poster Library',
-    description: 'Three print-ready poster designs for mucinous ovarian cancer education and community awareness.',
+    description: 'Three print-ready posters for mucinous ovarian cancer education and awareness.',
     tags: ['Design', 'Awareness'],
     icon: FaFileAlt,
   },
   {
     repository: 'menvsgorilla',
     title: '100 Men vs. 1 Gorilla',
-    description: 'An over-serious, paper-style exploration of a very unserious internet debate.',
+    description: 'A fake research paper that takes the 100 men vs. 1 gorilla debate far too seriously.',
     tags: ['Internet culture', 'Writing'],
     icon: FaFileAlt,
   },
   {
     repository: 'Crystal-Ball-Music-Trend-Predictor-Hack-The-6',
     title: 'Crystal Ball',
-    description: 'A hackathon experiment that tries to predict future music popularity from Spotify listening habits.',
+    description: 'Hackathon build that tried to predict which songs would blow up from Spotify listening habits.',
     tags: ['Music', 'Hackathon', 'Archived'],
     icon: FaMusic,
     notice: 'Archived experiment; connected services may no longer be available.',
@@ -103,7 +103,7 @@ const projects = [
   {
     repository: 'FruitAppDetector',
     title: 'Fruit App Detector',
-    description: 'An early experiment that asks whether you are a fruit.',
+    description: 'An early experiment that tells you whether you are a fruit.',
     tags: ['Experiment', 'Archived'],
     icon: FaSeedling,
     demoUnavailable: true,
@@ -131,8 +131,7 @@ export default function Fun() {
             <span className="text-code-green">/&gt;</span>
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Small experiments, playful websites, and things I built just because.
-            Browse the projects or peek at the code.
+            Small things I built because they sounded fun. Open the live demos or read the source.
           </p>
         </motion.div>
 

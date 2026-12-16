@@ -17,7 +17,9 @@ const experience = [
     highlights: [
       'Built cross-platform grading and run orchestration for an LLM evaluation platform supporting 300K+ submitted runs and 10M+ task evaluations each month.',
       'Implemented privacy, security, and benchmark-integrity graders producing 10M+ pass/fail judgments monthly, plus a self-service grader registry and reproducible release pipelines.',
-      'Developed a Harbor-native benchmark with 58 real-world Windows tasks and productionized analysis generating 2,600+ full-run reports per month.',
+      'Developed a Harbor-native benchmark with 58 real-world Windows tasks for VS Code Copilot, Copilot CLI, and Copilot App.',
+      'Developed a grading SDK and framework from scratch for agentic benchmark analysis and scheduled evaluations, generating 2,600+ full-run reports per month with task-outcome, cost, and latency metrics.',
+      'Corrected multi-agent token accounting across telemetry ingestion, CLI reports, and model-comparison dashboards by parsing nested trajectories and preserving session identity, incorporating previously omitted subagent usage into efficiency comparisons.',
     ],
   },
   {
@@ -26,8 +28,8 @@ const experience = [
     dates: 'April 2024–December 2025 · Redmond, WA',
     color: 'border-code-blue',
     highlights: [
-      'Built an Azure OpenAI and Cosmos DB service that turned natural-language requests into validated, user-approved execution plans for cloud workstations; delivered the initial VS Code and Visual Studio experience with a two-engineer team in one quarter.',
-      'Co-developed MCP tools for cloud workstation discovery, management, task planning, approval, and remote workflow monitoring.',
+      'Built an Azure OpenAI and Cosmos DB service that turned natural-language requests into validated, user-approved execution plans for cloud workstations; delivered the initial VS Code and Visual Studio experience in 3 weeks, targeting 2,000+ users.',
+      'Co-developed DevBox MCP tools for cloud workstation discovery, management, task planning, approval, and remote workflow monitoring, enabling agentic workflows for 70,000+ monthly active users.',
       'Built a VS Code extension using Azure AI Search and Copilot Chat, and cross-platform Electron workstation integration with secure tunnels and WebSocket streaming.',
       'Co-developed AI-assisted infrastructure build and versioning workflows that won a Microsoft Hackathon Popular Choice award.',
     ],
@@ -119,7 +121,7 @@ export default function About() {
             <span className="text-code-green">/&gt;</span>
           </motion.h1>
           <p className="text-lg text-gray-300 mb-4">
-            I’m a software engineer at Microsoft working on applied science and model evaluation for GitHub Copilot. My work spans LLM evaluation, agent tooling, benchmark infrastructure, and the systems that make developer experiences reliable at scale.
+            I’m a Senior Software Engineer on GitHub’s Applied Sciences and Model Evaluation team. I build the grading, benchmark, and run-orchestration infrastructure used to evaluate GitHub Copilot and the models behind it.
           </p>
           <p className="text-lg text-gray-300">
             Before my current role, I worked on GitHub Copilot for Azure Compute and Visual Studio, Amazon Learning Products, and Windows Packaging Service. I earned a Bachelor of Applied Science and Engineering in Computer Engineering, with a minor in Engineering Business, from the University of Toronto.

@@ -5,7 +5,8 @@ const AwardCard = ({
   title, 
   description, 
   url, 
-  year
+  year,
+  status
 }) => {
   return (
     <motion.div 
@@ -15,7 +16,7 @@ const AwardCard = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="p-6 flex-1">
+      <div className="p-6 flex-1 flex flex-col">
         <div className="flex justify-between items-start mb-4">
           <h3 className="text-xl font-bold text-white">{title}</h3>
           {url && (
@@ -34,11 +35,18 @@ const AwardCard = ({
         
         <p className="text-gray-300 mb-4">{description}</p>
         
-        {year && (
-          <div className="mt-auto">
-            <span className="px-2 py-1 text-xs font-mono rounded bg-gray-700 text-code-green">
-              {year}
-            </span>
+        {(year || status) && (
+          <div className="mt-auto flex flex-wrap gap-2">
+            {year && (
+              <span className="px-2 py-1 text-xs font-mono rounded bg-gray-700 text-code-green">
+                {year}
+              </span>
+            )}
+            {status && (
+              <span className="px-2 py-1 text-xs font-mono rounded border border-code-yellow text-code-yellow">
+                {status}
+              </span>
+            )}
           </div>
         )}
       </div>

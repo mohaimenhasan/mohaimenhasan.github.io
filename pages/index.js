@@ -10,28 +10,46 @@ const MotionLink = motion(Link);
 
 const codeSnippet = `// Mohaimen Khan
 const focus = [
-  'LLM evaluation and agent systems',
-  'Developer tools and code intelligence',
-  'Cloud platforms and distributed systems'
+  'Harbor & real-world Windows agent benchmarks',
+  'LLM-as-judge, privacy & anti-cheating graders',
+  'Multi-agent trajectory & token telemetry'
 ];
 
 const recentWork = {
-  team: 'GitHub Applied Science and Model Evaluation',
-  platform: 'GitHub Copilot'
+  team: 'GitHub Applied Sciences & Model Evals',
+  platform: 'GitHub Copilot (150M+ developers)',
+  scale: '300K+ runs & 10M+ evals/month'
 };`;
+
+const highlights = [
+  {
+    title: 'GitHub Copilot Evaluation Platform',
+    description: 'Cross-platform grading and run orchestration supporting 300K+ submitted runs and 10M+ task evaluations per month, powering releases like GitHub Copilot Evals and MAI Code 2.',
+  },
+  {
+    title: 'Windows Agent Benchmarks (Harbor)',
+    description: 'Harbor-native benchmark of 58 real-world Windows tasks grading VS Code Copilot, Copilot CLI, and Copilot App, generating 2,600+ automated full-run reports monthly.',
+  },
+  {
+    title: 'Semantic Code Context (Patent Pending)',
+    description: 'Symbol-graph and token-efficient code-skeleton retrieval for Visual Studio that lifted Copilot accuracy from 31.9% to 44.0% with zero hallucinations.',
+  },
+];
 
 const awards = [
   {
     title: "AI-based code generation using a dynamically constructed symbol graph and code skeletons",
-    description: "Co-inventor on Microsoft patent application EP 4647896 A1, published November 12, 2025. Patent pending; this is a published application, not a granted patent.",
+    description: "Constructs token-efficient code skeletons from a dynamic symbol graph so LLMs answer repository-level questions with fewer hallucinations (Microsoft).",
     url: "https://patents.google.com/patent/EP4647896A1/en",
-    year: "EP 4647896 A1 · 2025"
+    year: "EP 4647896 A1 · 2025",
+    status: "Published Application · Pending"
   },
   {
     title: "System and method for electronic rental platform",
-    description: "Co-inventor on Royal Bank of Canada patent application CA 3090161 A1, published February 14, 2021. Patent pending; this is a published application, not a granted patent.",
+    description: "Automates tenant verification, lease workflows, and electronic rent management for residential properties (Royal Bank of Canada).",
     url: "https://patents.google.com/patent/CA3090161A1/en",
-    year: "CA 3090161 A1 · 2021"
+    year: "CA 3090161 A1 · 2021",
+    status: "Published Application · Pending"
   }
 ];
 
@@ -62,9 +80,10 @@ export default function Home() {
               </div>
               
               <p className="text-gray-300 text-lg mb-8">
-                I'm a software engineer at Microsoft working on GitHub Copilot evaluation and applied science.
-                I build AI systems, developer tools, and cloud experiences, with earlier work spanning Copilot
-                for Visual Studio, Azure Dev Center, Amazon Learning Products, and Windows Packaging.
+                I'm a Senior Software Engineer on GitHub's Applied Sciences team, building the evaluation
+                infrastructure, anti-cheating graders, and agent sandboxes behind GitHub Copilot. Previously,
+                I shipped symbol-graph context indexing for Visual Studio (two pending patents), cloud
+                workstation orchestration for Azure Dev Box, and high-throughput AWS services at Amazon.
               </p>
               
               <div className="flex flex-wrap gap-3 mb-8">
@@ -118,36 +137,20 @@ export default function Home() {
             transition={{ duration: 0.5, delay: 0.5 }}
           >
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
-              <span className="text-code-green mr-2">#</span> Featured Projects & Skills
+              <span className="text-code-green mr-2">#</span> Featured Work
             </h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-code-blue transition-colors">
-                <h3 className="text-code-yellow font-mono mb-2">GitHub Copilot Evaluation</h3>
-                <p className="text-gray-300 mb-4">Building evaluation infrastructure supporting 300K+ submitted runs and 10M+ task evaluations per month.</p>
-                <Link href="/projects" className="text-code-blue hover:underline flex items-center">
-                  <span className="mr-2">Learn more</span>
-                  <FaArrowRight size={12} />
-                </Link>
-              </div>
-              
-              <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-code-blue transition-colors">
-                <h3 className="text-code-yellow font-mono mb-2">Developer Experiences</h3>
-                <p className="text-gray-300 mb-4">From Visual Studio code intelligence to cloud workstation workflows across VS Code and Visual Studio.</p>
-                <Link href="/about" className="text-code-blue hover:underline flex items-center">
-                  <span className="mr-2">View skills</span>
-                  <FaArrowRight size={12} />
-                </Link>
-              </div>
-              
-              <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-code-blue transition-colors">
-                <h3 className="text-code-yellow font-mono mb-2">Cloud Systems</h3>
-                <p className="text-gray-300 mb-4">Experience building Azure and AWS services, distributed workflows, and production developer tooling.</p>
-                <Link href="/projects" className="text-code-blue hover:underline flex items-center">
-                  <span className="mr-2">See projects</span>
-                  <FaArrowRight size={12} />
-                </Link>
-              </div>
+              {highlights.map((highlight) => (
+                <div key={highlight.title} className="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-code-blue transition-colors flex flex-col">
+                  <h3 className="text-code-yellow font-mono mb-2">{highlight.title}</h3>
+                  <p className="text-gray-300 mb-4 flex-1">{highlight.description}</p>
+                  <Link href="/projects" className="text-code-blue hover:underline flex items-center">
+                    <span className="mr-2">See project details</span>
+                    <FaArrowRight size={12} />
+                  </Link>
+                </div>
+              ))}
             </div>
           </motion.div>
           
@@ -171,6 +174,7 @@ export default function Home() {
                   description={award.description}
                   url={award.url}
                   year={award.year}
+                  status={award.status}
                 />
               ))}
             </div>

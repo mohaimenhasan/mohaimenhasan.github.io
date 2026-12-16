@@ -80,7 +80,7 @@ export default function Contact() {
           </h1>
           
           <p className="text-xl text-gray-300 mb-12 text-center">
-            Interested in working together? Have a question? Feel free to reach out!
+            Want to chat about LLM evals, coding agents, or engineering roles? Send a message below or connect on LinkedIn.
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
@@ -159,9 +159,10 @@ export default function Contact() {
                   onSubmit={handleSubmit}
                   className="space-y-4"
                 >
+                  <p className="text-gray-500 font-mono text-sm">{'// message.ts'}</p>
                   <div>
                     <label htmlFor="name" className="block text-gray-300 mb-2 font-mono">
-                      <span className="text-code-purple">const</span> <span className="text-code-blue">name</span>
+                      <span className="text-code-blue">name</span>: <span className="text-code-purple">string</span>
                     </label>
                     <input 
                       type="text"
@@ -177,7 +178,7 @@ export default function Contact() {
                   
                   <div>
                     <label htmlFor="email" className="block text-gray-300 mb-2 font-mono">
-                      <span className="text-code-purple">const</span> <span className="text-code-blue">email</span>
+                      <span className="text-code-blue">email</span>: <span className="text-code-purple">string</span>
                     </label>
                     <input 
                       type="email"
@@ -193,7 +194,7 @@ export default function Contact() {
                   
                   <div>
                     <label htmlFor="message" className="block text-gray-300 mb-2 font-mono">
-                      <span className="text-code-purple">const</span> <span className="text-code-blue">message</span>
+                      <span className="text-code-blue">message</span>: <span className="text-code-purple">string</span>
                     </label>
                     <textarea 
                       id="message"
