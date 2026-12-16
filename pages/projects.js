@@ -7,33 +7,38 @@ const MotionLink = motion(Link);
 
 const projects = [
   {
-    title: 'GitHub Copilot Model Evaluation',
-    description: 'Built cross-platform grading and run orchestration for an LLM evaluation platform supporting 300K+ submitted runs and 10M+ task evaluations per month. Work also includes a self-service grader registry and production run analysis.',
-    tags: ['LLM evaluation', 'Python', 'SQL', 'Linux', 'Windows', 'Harbor'],
+    title: 'LLM Evaluation & Anti-Cheating Grading Platform',
+    description: 'Engineered cross-platform grading and run-level orchestration across Linux, Windows, and self-hosted compute supporting 300K+ submitted runs and 10M+ task evaluations/month. Implemented LLM-as-judge privacy graders, security/benchmark-cheating graders, and a self-service grader registry.',
+    tags: ['Python', 'SQL', 'Linux', 'Windows', 'Harbor'],
   },
   {
-    title: 'Real-World Windows Agent Benchmark',
-    description: 'Developed a Harbor-native benchmark of 58 real-world Windows tasks for VS Code Copilot, Copilot CLI, Copilot App, and other company products.',
-    tags: ['Benchmarking', 'Windows', 'Agent evaluation', 'Harbor'],
+    title: 'Harbor Windows Agent Benchmark & Grading SDK',
+    description: 'Built a Harbor-native benchmark of 58 real-world Windows tasks (preserving task instructions, environments, reference solutions, and verifiers) and a from-scratch grading SDK generating 2,600+ full-run reports/month across VS Code Copilot, Copilot CLI, and Copilot App.',
+    tags: ['Python', 'Windows', 'Harbor', 'Agent Evaluation'],
   },
   {
-    title: 'Copilot for Azure Compute and Dev Center',
-    description: 'Built an Azure OpenAI and Cosmos DB service that translated natural-language requests into validated, user-approved execution plans for cloud workstations. Delivered the initial VS Code and Visual Studio experience with a two-engineer team in one quarter.',
-    tags: ['Azure OpenAI', 'Cosmos DB', 'MCP', 'VS Code', 'Visual Studio', 'Dev Box'],
+    title: 'Multi-Agent Trajectory & Token Accounting Engine',
+    description: 'Fixed multi-agent token accounting across telemetry ingestion, CLI reports, and model-comparison dashboards by parsing nested agent trajectories and preserving session identity so subagent token usage is accurately captured in efficiency comparisons.',
+    tags: ['Python', 'Telemetry', 'CLI', 'Dashboards'],
   },
   {
-    title: 'GitHub Copilot for Visual Studio',
-    description: 'Co-developed semantic code context using indexed symbols and token-efficient code skeletons. In a 91-case offline comparison, 44.0% of responses met both “no hallucination” and “problem solved” criteria, compared with 31.9% without the context prototype.',
-    tags: ['Visual Studio', 'Code indexing', 'Symbol retrieval', 'Embeddings', 'Azure Blob Storage'],
+    title: 'Copilot for Azure Compute & Dev Box MCP Server',
+    description: 'Built an Azure OpenAI and Cosmos DB orchestration service translating natural-language requests into validated, user-approved cloud workstation execution plans (shipped initial release in 3 weeks), plus DevBox MCP tools enabling agentic workflows for 70,000+ monthly active users.',
+    tags: ['Azure OpenAI', 'Cosmos DB', 'MCP', 'VS Code', 'TypeScript'],
   },
   {
-    title: 'Amazon Learning Products',
-    description: 'Built AWS infrastructure and TypeScript authorization for Amazon Learn users, then shipped a React frontend and AWS pipeline that reduced third-party learning-software costs by over $4 million annually (30%).',
-    tags: ['AWS CDK', 'API Gateway', 'TypeScript', 'React', 'Cognito', 'IAM'],
+    title: 'Visual Studio Symbol-Graph Semantic Context Engine',
+    description: 'Co-developed semantic code context using indexed symbols and token-efficient code skeletons (Patent Application EP 4647896 A1), raising combined “no hallucination + problem solved” accuracy from 31.9% to 44.0% in offline evals and expanding regression testing to 500+ cases.',
+    tags: ['C#', 'Visual Studio', 'Code Indexing', 'Embeddings'],
   },
   {
-    title: 'Windows Packaging Service',
-    description: 'Extended Windows Packaging and Servicing APIs for a geo-redundant update pipeline serving 1.5 million+ clients every two weeks. A .NET certificate-rotation service reduced legacy service downtime from two hours to under 30 seconds.',
+    title: 'Amazon Learn Authorization & Self-Service Portal',
+    description: 'Built AWS CDK/API Gateway infrastructure, TypeScript auth/authz, and a React frontend that cut third-party learning-software licensing costs by $4M+ annually (30%).',
+    tags: ['AWS CDK', 'API Gateway', 'TypeScript', 'React', 'Cognito'],
+  },
+  {
+    title: 'Windows Zero-Downtime Certificate Rotation & Servicing',
+    description: 'Extended geo-redundant Windows Packaging APIs serving 1.5M+ clients biweekly and built a .NET certificate-rotation service that cut maintenance downtime from 2 hours to under 30 seconds.',
     tags: ['.NET', 'Azure IaaS', 'Service Fabric', 'Windows'],
   },
 ];
@@ -50,7 +55,7 @@ export default function Projects() {
   return (
     <Layout
       title="Selected Work | Mohaimen Khan"
-      description="Selected engineering work across GitHub Copilot, Azure cloud development, Amazon Learning Products, and Windows Packaging."
+      description="Selected systems, agent benchmarks, developer tools, and patents across GitHub Copilot, Visual Studio, Azure, and AWS."
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <motion.div
@@ -65,13 +70,13 @@ export default function Projects() {
             <span className="text-code-green">/&gt;</span>
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Engineering work across GitHub Copilot evaluation, AI-assisted cloud development, Visual Studio, and large-scale services.
+            Selected systems, agent benchmarks, developer tools, and patents across GitHub Copilot, Visual Studio, Azure, and AWS.
           </p>
         </motion.div>
 
         <section aria-labelledby="selected-work-heading" className="mb-12">
           <h2 id="selected-work-heading" className="text-2xl font-bold text-white mb-8 flex items-center">
-            <span className="text-code-green mr-2">#</span> Projects & Experience
+            <span className="text-code-green mr-2">#</span> Systems & Benchmarks
           </h2>
           <motion.div
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
@@ -100,16 +105,27 @@ export default function Projects() {
             <span className="text-code-yellow mr-2">&gt;</span> Get in touch
           </h2>
           <p className="text-gray-300 mb-6">
-            For questions about my work or to connect, please reach out.
+            Want to dig into the architecture behind any of these systems? Get in touch or check out my{' '}
+            <Link href="/fun-projects" className="text-code-blue hover:underline">Fun</Link> page for side builds.
           </p>
-          <MotionLink
-            href="/contact"
-            className="inline-block px-6 py-3 bg-code-blue text-white rounded font-medium hover:bg-blue-700 transition"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Contact me
-          </MotionLink>
+          <div className="flex flex-wrap gap-3">
+            <MotionLink
+              href="/contact"
+              className="inline-block px-6 py-3 bg-code-blue text-white rounded font-medium hover:bg-blue-700 transition"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Contact me
+            </MotionLink>
+            <MotionLink
+              href="/fun-projects"
+              className="inline-block px-6 py-3 bg-gray-700 text-white rounded font-medium hover:bg-gray-600 transition"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Side builds
+            </MotionLink>
+          </div>
         </motion.div>
       </div>
     </Layout>
