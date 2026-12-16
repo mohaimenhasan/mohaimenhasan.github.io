@@ -159,10 +159,10 @@ export default function Contact() {
                   onSubmit={handleSubmit}
                   className="space-y-4"
                 >
-                  <p className="text-gray-500 font-mono text-sm">{'// message.ts'}</p>
+                  <p aria-hidden="true" className="text-gray-500 font-mono text-sm">{'// message.ts'}</p>
                   <div>
                     <label htmlFor="name" className="block text-gray-300 mb-2 font-mono">
-                      <span className="text-code-blue">name</span>: <span className="text-code-purple">string</span>
+                      <span className="text-code-blue">name</span><span aria-hidden="true">: <span className="text-code-purple">string</span></span>
                     </label>
                     <input 
                       type="text"
@@ -178,7 +178,7 @@ export default function Contact() {
                   
                   <div>
                     <label htmlFor="email" className="block text-gray-300 mb-2 font-mono">
-                      <span className="text-code-blue">email</span>: <span className="text-code-purple">string</span>
+                      <span className="text-code-blue">email</span><span aria-hidden="true">: <span className="text-code-purple">string</span></span>
                     </label>
                     <input 
                       type="email"
@@ -194,7 +194,7 @@ export default function Contact() {
                   
                   <div>
                     <label htmlFor="message" className="block text-gray-300 mb-2 font-mono">
-                      <span className="text-code-blue">message</span>: <span className="text-code-purple">string</span>
+                      <span className="text-code-blue">message</span><span aria-hidden="true">: <span className="text-code-purple">string</span></span>
                     </label>
                     <textarea 
                       id="message"

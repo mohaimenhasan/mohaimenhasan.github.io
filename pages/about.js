@@ -185,7 +185,7 @@ export default function About() {
               <h2 id="resume-heading" className="text-2xl font-bold text-white mb-4">
                 <span className="text-code-green mr-2">#</span> Resume
               </h2>
-              <ResumeViewer pdfUrl={`${basePath}/Mohaimen_Khan_Resume.pdf`} />
+              <ResumeViewer pdfUrl={`${basePath}/Mohaimen-Resume-Nov-2026.pdf`} />
             </section>
           </aside>
         </div>

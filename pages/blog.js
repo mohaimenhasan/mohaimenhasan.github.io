@@ -46,8 +46,11 @@ export default function Blog() {
           content = tempDiv.textContent || tempDiv.innerText || '';
           const contentSnippet = content.substring(0, 200) + '...';
           
-          return { title, link, pubDate, contentSnippet };
-        });
+          const parsedDate = new Date(pubDate);
+          const date = Number.isNaN(parsedDate.getTime()) ? null : parsedDate;
+
+          return { title, link, date, contentSnippet };
+        }).filter(post => post.title && post.link);
         
         if (fetchedPosts.length > 0) {
           setPosts(fetchedPosts);
@@ -115,16 +118,18 @@ export default function Blog() {
                   whileHover={{ y: -5 }}
                 >
                   <div className="p-6">
-                    <div className="flex items-center text-sm text-gray-400 mb-3 font-mono">
-                      <FaRegCalendarAlt className="mr-2 text-code-green" />
-                      <time dateTime={new Date(post.pubDate).toISOString()}>
-                        {new Date(post.pubDate).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric'
-                        })}
-                      </time>
-                    </div>
+                    {post.date && (
+                      <div className="flex items-center text-sm text-gray-400 mb-3 font-mono">
+                        <FaRegCalendarAlt className="mr-2 text-code-green" />
+                        <time dateTime={post.date.toISOString()}>
+                          {post.date.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                          })}
+                        </time>
+                      </div>
+                    )}
                     
                     <h2 className="text-2xl font-bold text-white mb-3 hover:text-code-blue transition-colors">
                       <a href={post.link} target="_blank" rel="noopener noreferrer">
